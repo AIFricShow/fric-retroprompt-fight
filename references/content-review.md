@@ -3,7 +3,7 @@
 Video services block some fights, often without saying why. Run this review after the choreography is settled and before delivery. It makes the scene clearer or lighter. It cannot promise approval.
 
 ## The line
-Change what the scene shows, never how it is hidden. Do not swap languages, misspell words, use code words or cycle through synonyms to get past a filter. The Chinese version goes through the same review as the English one. If the service does not allow the scene, say so and suggest another staging.
+Change what the scene shows, never how it is hidden. Do not swap languages, misspell words, use code words or cycle through synonyms to get past a filter. A version in another language goes through the same review as the English one. If the service does not allow the scene, say so and suggest another staging.
 
 ## How to review
 1. Read prompt and reference images as one. Images are judged too.

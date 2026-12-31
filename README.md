@@ -13,7 +13,7 @@ A regular prompt goes from idea to video. A retroprompt goes the other way, from
 - **A blow-by-blow breakdown.** Who attacks, the path of the weapon, miss, parry or grab, how the other fighter reacts and who gains the advantage.
 - **Honest labels.** Every row is marked as seen, deduced or uncertain, because cuts and motion blur hide things.
 - **A weapon ledger.** What each hand holds after every shot.
-- **Two prompt versions.** An English base and a mixed one, with English rules and Chinese actions, plus a reading copy in your language.
+- **Prompts in English.** With a reading copy of the shots in your language if you need one. On request, it also writes an experimental version with Chinese actions, to compare on models that read Chinese.
 - **A content review.** Flags what may be blocked by the video service and lightens the scene without disguising it. It does not guarantee approval.
 - **Paste-ready prompts.** Split to fit the model's maximum length, plus a short test block to try first.
 

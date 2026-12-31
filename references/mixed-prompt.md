@@ -1,11 +1,11 @@
 # Mixed prompt: English rules, Chinese actions
 
-A directing choice for models that read both languages well, such as Kling and Seedance. It has not been proven better than plain English, so deliver both versions and compare them on the same short block.
+A directing choice for models that read both languages well, such as Kling and Seedance. It has not been proven better than plain English, so use it only when the user asks for it. Deliver it next to the English prompt and compare both on the same short block.
 
 ## Three texts, one fight
 1. **English base.** Written first. It is the reference for every later change.
 2. **Mixed prompt.** Everything stays in English except the text of each shot, which is written in Chinese.
-3. **Reading copy.** The shots in the user's language, for review. Never ask someone to approve Chinese they cannot read without it.
+3. **Reading copy.** The shots in the user's language, for review. Always include it with the mixed version. Never ask someone to approve Chinese they cannot read without it.
 
 When a blow changes, change the base, then the mixed version, then the reading copy.
 
@@ -38,16 +38,3 @@ When a blow changes, change the base, then the mixed version, then the reading c
 | step back, lose ground | 后退，让出距离 |
 | full turn | 转身一圈 |
 | hold still | 静止不动 |
-
-## Technique note
-Open every delivered file with a short note, above a line reading `=== PROMPT ===`. Only the text below that line goes to the model.
-
-```
-TECHNIQUE
-Breakdown: fric-retroprompt-fight, from [source or "own footage"]
-Format: English base / mixed, English rules and Chinese actions
-Content review: done, [what changed]
-Tested: no / yes, [model, date]
-```
-
-If other skills took part, name what each one did.

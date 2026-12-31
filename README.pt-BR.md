@@ -13,7 +13,7 @@ Um prompt comum vai da ideia ao vídeo. O retroprompt faz o caminho contrário, 
 - **Decupagem golpe a golpe.** Quem ataca, o caminho da arma, se errou, foi aparado ou agarrado, como o outro reage e quem ganha vantagem.
 - **Clareza sobre a certeza.** Cada linha indica se a ação foi vista, deduzida ou é incerta, porque cortes e borrões escondem coisas.
 - **Controle das armas.** O que cada mão segura depois de cada plano.
-- **Duas versões do prompt.** Uma base em inglês e uma mista, com regras em inglês e ações em chinês, mais uma leitura no seu idioma.
+- **Prompts em inglês.** Com uma leitura dos planos no seu idioma, se precisar. A pedido, escreve também uma versão experimental com ações em chinês, para comparar em modelos que leem chinês.
 - **Revisão de conteúdo.** Aponta o que o serviço de vídeo pode bloquear e deixa a cena mais leve, sem disfarçar nada. Não garante aprovação.
 - **Prompts prontos para colar.** Divididos conforme a duração máxima do modelo, com um bloco curto para testar primeiro.
 

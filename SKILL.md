@@ -44,7 +44,19 @@ Order: format line, OPENING STATE, CHARACTERS, LOOK, PLACE, FIGHT RULES, SOUND, 
 - Do not name a living artist, studio or existing title as the style. Describe what is visible.
 - To adapt the fight, change CHARACTERS and PLACE, then recheck reach, weapon and surfaces in every shot.
 
-Then follow [mixed-prompt.md](references/mixed-prompt.md): write the mixed version with Chinese actions, a reading copy in the user's language, and the technique note on top of each file. Skip the mixed version if the user wants English only or the target model does not read Chinese well.
+Deliver the prompt in English. If the user does not read English well, add a reading copy of the shots in their language.
+
+Open every delivered file with a short note, above a line reading `=== PROMPT ===`. Only the text below that line goes to the model. If other skills took part, name what each one did.
+
+```
+TECHNIQUE
+Breakdown: fric-retroprompt-fight, from [source or "own footage"]
+Format: English / mixed, English rules and Chinese actions
+Content review: done, [what changed]
+Tested: no / yes, [model, date]
+```
+
+Optional, only when the user asks: a mixed version with English rules and Chinese actions, for models that read Chinese well. It is an untested alternative. Follow [mixed-prompt.md](references/mixed-prompt.md).
 
 Before delivery run [content-review.md](references/content-review.md) on every version.
 
