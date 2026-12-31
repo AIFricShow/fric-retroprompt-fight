@@ -4,7 +4,7 @@
 
 [English](README.md)
 
-Uma skill para AI filmmakers. Você manda o link de um vídeo e o tempo inicial. Ela lê a luta golpe a golpe e escreve prompts cronometrados para o Kling 4.5, o Seedance ou outro modelo de vídeo.
+Uma skill para AI filmmakers. Você manda uma luta, em arquivo ou link, e o tempo inicial. Ela lê a coreografia golpe a golpe e escreve prompts cronometrados para o Kling 4.5, o Seedance ou outro modelo de vídeo.
 
 Um prompt comum vai da ideia ao vídeo. O retroprompt faz o caminho contrário, da cena pronta ao prompt.
 
@@ -14,6 +14,35 @@ Um prompt comum vai da ideia ao vídeo. O retroprompt faz o caminho contrário, 
 - **Clareza sobre a certeza.** Cada linha indica se a ação foi vista, deduzida ou é incerta, porque cortes e borrões escondem coisas.
 - **Controle das armas.** O que cada mão segura depois de cada plano.
 - **Prompts prontos para colar.** Divididos conforme a duração máxima do modelo, com um bloco curto para testar primeiro.
+
+## Grave a sua própria luta
+
+Você não precisa de uma cena pronta. Ensaie a luta com atores ou amigos, grave no celular e deixe a skill transformar em prompt. Depois troque os personagens, o lugar e o estilo.
+
+Para uma boa leitura, mantenha os dois corpos inteiros no quadro, vista os lutadores com cores diferentes e use boa luz. Use objetos seguros e ensaie devagar.
+
+## Por que um prompt em vez de subir o vídeo
+
+Alguns modelos aceitam vídeo de referência, e essa pode ser a melhor escolha para copiar um movimento de perto. O prompt ajuda quando você quer:
+
+- trocar lutadores, armas, lugar, câmera ou estilo sem carregar o visual do original
+- mudar um golpe só e deixar o resto como está
+- levar a mesma luta para modelos diferentes, inclusive os que só aceitam texto
+- gerar sem subir o vídeo de origem no modelo de vídeo
+
+## Estilos
+
+Você escolhe o visual. A coreografia fica e o prompt se adapta: filme realista, anime 2D, animação 3D, stop motion ou outro estilo que você descrever. Se você não escolher, ela mantém o estilo do vídeo de origem.
+
+## Modelos
+
+| Modelo | Duração por geração | Situação |
+|---|---|---|
+| Kling 4.5 Preview | 3 a 45 s | Alvo principal, prompts escritos, nenhum vídeo gerado ainda |
+| Seedance 2.5 e 2.6 | 4 a 30 s | O formato atende, ainda não testado |
+| Outros | Conferida antes de escrever | Ainda não testados |
+
+Limites conferidos em dezembro de 2026. Eles podem mudar e variar conforme o aplicativo. Em um estúdio que planeja o filme por você, como o Higgsfield Anime Studio, use a decupagem e o prompt como briefing da luta.
 
 ## Instalar
 
@@ -47,7 +76,9 @@ O `quadros.py` acha os cortes e monta folhas de quadros com o tempo marcado. O `
 
 Protótipo inicial, usado em uma luta até agora. Os prompts ainda não foram comparados com um vídeo gerado. Trocas rápidas podem ser lidas errado, então confira a decupagem antes de gastar créditos.
 
-Os scripts rodam no seu computador. O seu agente de IA lê as folhas de quadros que eles produzem.
+Os scripts rodam no seu computador. O seu agente de IA lê as folhas de quadros que eles produzem, então esses quadros vão para o serviço de IA que você usa.
+
+Esta skill não depende de nenhuma outra skill. O yt-dlp, o ffmpeg e o Pillow são projetos separados, com licenças próprias. Eles não vêm incluídos aqui, e você mesmo instala. Para um arquivo do seu computador, o yt-dlp não é necessário.
 
 ## Use bem
 

@@ -4,7 +4,7 @@
 
 [Português](README.pt-BR.md)
 
-An agent skill for AI filmmakers. Give it a video link and a start time. It reads the fight blow by blow and writes timed prompts for Kling 4.5, Seedance or another video model.
+An agent skill for AI filmmakers. Give it a fight, as a file or a link, and a start time. It reads the choreography blow by blow and writes timed prompts for Kling 4.5, Seedance or another video model.
 
 A regular prompt goes from idea to video. A retroprompt goes the other way, from finished scene to prompt.
 
@@ -14,6 +14,35 @@ A regular prompt goes from idea to video. A retroprompt goes the other way, from
 - **Honest labels.** Every row is marked as seen, deduced or uncertain, because cuts and motion blur hide things.
 - **A weapon ledger.** What each hand holds after every shot.
 - **Paste-ready prompts.** Split to fit the model's maximum length, plus a short test block to try first.
+
+## Film your own fight
+
+You do not need a finished scene. Rehearse the fight with actors or friends, film it on a phone, and let the skill turn it into a prompt. Then change the characters, the place and the style.
+
+For a clean reading, keep both bodies in frame from head to feet, dress the fighters in different colours, and use good light. Use safe props and rehearse slowly.
+
+## Why a prompt instead of uploading the video
+
+Some models accept a reference video, and that can be the better choice when you want to copy a movement closely. A prompt helps when you want to:
+
+- change fighters, weapons, place, camera or style without carrying over the look of the original
+- edit a single blow and leave the rest alone
+- take the same fight to different models, including ones that only accept text
+- generate without uploading the source clip to the video model
+
+## Styles
+
+You choose the look. The choreography stays and the prompt adapts: live action, 2D anime, 3D animation, stop motion or another style you describe. If you do not choose, it keeps the style of the source.
+
+## Models
+
+| Model | Length per generation | Status |
+|---|---|---|
+| Kling 4.5 Preview | 3 to 45 s | Main target, prompts written, no video generated yet |
+| Seedance 2.5 and 2.6 | 4 to 30 s | Supported by the format, not tried yet |
+| Others | Checked before writing | Not tried yet |
+
+Limits checked in December 2026. They can change and can vary by app. In a studio tool that plans the film for you, such as Higgsfield Anime Studio, use the breakdown and prompt as the fight brief.
 
 ## Install
 
@@ -47,7 +76,9 @@ python3 scripts/conferir.py prompt.txt --max 45
 
 Early prototype, tried on one fight so far. The prompts have not yet been compared with a generated video. Fast exchanges can still be misread, so check the breakdown before you spend credits.
 
-The scripts run on your computer. Your AI agent reads the contact sheets they produce.
+The scripts run on your computer. Your AI agent reads the contact sheets they produce, so those frames go to the AI service you use.
+
+This skill does not depend on any other skill. yt-dlp, ffmpeg and Pillow are separate projects with their own licenses. They are not included here, and you install them yourself. For a local file, yt-dlp is not needed.
 
 ## Use it well
 
