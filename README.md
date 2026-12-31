@@ -13,6 +13,8 @@ A regular prompt goes from idea to video. A retroprompt goes the other way, from
 - **A blow-by-blow breakdown.** Who attacks, the path of the weapon, miss, parry or grab, how the other fighter reacts and who gains the advantage.
 - **Honest labels.** Every row is marked as seen, deduced or uncertain, because cuts and motion blur hide things.
 - **A weapon ledger.** What each hand holds after every shot.
+- **Two prompt versions.** An English base and a mixed one, with English rules and Chinese actions, plus a reading copy in your language.
+- **A content review.** Flags what may be blocked by the video service and lightens the scene without disguising it. It does not guarantee approval.
 - **Paste-ready prompts.** Split to fit the model's maximum length, plus a short test block to try first.
 
 ## Film your own fight
@@ -68,6 +70,7 @@ The bundled scripts also work on their own:
 python3 scripts/quadros.py fight.mp4 --start 0:14 --cuts
 python3 scripts/quadros.py fight.mp4 --start 0:18 --end 0:29 --fps 8 --out sheets
 python3 scripts/conferir.py prompt.txt --max 45
+python3 scripts/conferir.py mixed.txt --base english.txt
 ```
 
 `quadros.py` finds cuts and builds contact sheets with timestamps. `conferir.py` checks that the shots in a prompt cover the full duration without gaps.
@@ -85,6 +88,10 @@ This skill does not depend on any other skill. yt-dlp, ffmpeg and Pillow are sep
 Use videos you made or have permission to use. You are responsible for respecting copyright and the terms of the source platform.
 
 Study and adapt choreography. Bring your own characters, setting and dialogue.
+
+## Credits
+
+The idea of a separate content review came from [seedance-2.0](https://github.com/Emily2040/seedance-2.0) by Iamemily2050 (MIT). The text here is original.
 
 ## License
 

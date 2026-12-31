@@ -2,6 +2,7 @@
 """Confere os tempos e os nomes proibidos de um prompt de luta.
 
   python3 conferir.py PROMPT.txt --max 45 --proibir "Nome do ator" "Nome do personagem"
+  python3 conferir.py MISTO.txt --base INGLES.txt
 """
 import argparse, re, sys
 from pathlib import Path
@@ -10,10 +11,20 @@ p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDes
 p.add_argument("prompt", type=Path, nargs="+")
 p.add_argument("--max", type=float, default=45, help="duracao maxima do modelo em segundos")
 p.add_argument("--proibir", nargs="*", default=[])
+p.add_argument("--base", type=Path, help="versao em ingles, para comparar planos, tempos e regras")
 a = p.parse_args()
+
+
+def split(path):
+    """Separa a nota de tecnica, as regras e os planos."""
+    text = path.read_text(encoding="utf-8").split("=== PROMPT ===")[-1].strip()
+    rules, _, shots = text.partition("SHOTS:")
+    return text, rules.strip(), re.findall(r"^Shot \d+ \([^)]*\)", shots, re.M)
+
+
 failed = False
 for path in a.prompt:
-    text = path.read_text(encoding="utf-8")
+    text, rules, labels = split(path)
     errors, notes = [], []
     head = re.search(r"(\d+) seconds, .*?(\d+) shots", text)
     shots = [(int(n), float(x), float(y)) for n, x, y in
@@ -36,6 +47,12 @@ for path in a.prompt:
                 errors.append(f"plano {n} sem duracao")
             elif y - x < 0.5:
                 notes.append(f"plano {n} tem {y - x:.1f} s, risco de o modelo pular")
+    if a.base:
+        _, base_rules, base_labels = split(a.base)
+        if labels != base_labels:
+            errors.append("planos ou tempos diferentes da base")
+        if rules != base_rules:
+            errors.append("regras diferentes da base")
     errors += [f"nome proibido: {w}" for w in a.proibir if w.lower() in text.lower()]
     failed |= bool(errors)
     print(f"{'ERRO' if errors else 'OK'}  {path.name}  {len(shots)} planos  {len(text.split())} palavras")

@@ -5,7 +5,7 @@ description: "Watch a fight scene from a video link or file and turn its choreog
 
 # Fric Retroprompt Fight
 
-Turn an existing fight into (1) a blow-by-blow breakdown and (2) paste-ready prompts that restage its choreography. Reply in the user's language. Write prompts in English unless they ask otherwise. Never submit a generation or spend credits without approval.
+Turn an existing fight into (1) a blow-by-blow breakdown and (2) paste-ready prompts that restage its choreography. Reply in the user's language. Write the base prompt in English unless they ask otherwise. Never submit a generation or spend credits without approval.
 
 Settle two choices early: the target model and the target style. If the user gave neither, use Kling 4.5 and the style of the source, and say so in one line.
 
@@ -44,8 +44,12 @@ Order: format line, OPENING STATE, CHARACTERS, LOOK, PLACE, FIGHT RULES, SOUND, 
 - Do not name a living artist, studio or existing title as the style. Describe what is visible.
 - To adapt the fight, change CHARACTERS and PLACE, then recheck reach, weapon and surfaces in every shot.
 
+Then follow [mixed-prompt.md](references/mixed-prompt.md): write the mixed version with Chinese actions, a reading copy in the user's language, and the technique note on top of each file. Skip the mixed version if the user wants English only or the target model does not read Chinese well.
+
+Before delivery run [content-review.md](references/content-review.md) on every version.
+
 ## 6. Check
-Run `scripts/conferir.py PROMPT.txt --max LIMIT --proibir NAMES`. Then reread each shot against the sheets, looking first at weapon hands, screen sides and who holds the advantage. Deliver the breakdown, the prompts, and a short list of deductions and risks. A checked prompt is not a tested one: say so until a video exists.
+Run `scripts/conferir.py PROMPT.txt --max LIMIT --proibir NAMES`, and add `--base ENGLISH.txt` for a mixed version to confirm that both have the same shots and times. Then reread each shot against the sheets, looking first at weapon hands, screen sides and who holds the advantage. Deliver the breakdown, the prompts, and a short list of deductions and risks. A checked prompt is not a tested one: say so until a video exists.
 
 ## 7. Compare a result
 When the user brings a generated clip, sheet both at matching times. Name the first shot that diverges, the cause (not written, too dense, hidden by the camera, ignored by the model) and rewrite only that part.

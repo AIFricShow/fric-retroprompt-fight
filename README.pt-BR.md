@@ -13,6 +13,8 @@ Um prompt comum vai da ideia ao vídeo. O retroprompt faz o caminho contrário, 
 - **Decupagem golpe a golpe.** Quem ataca, o caminho da arma, se errou, foi aparado ou agarrado, como o outro reage e quem ganha vantagem.
 - **Clareza sobre a certeza.** Cada linha indica se a ação foi vista, deduzida ou é incerta, porque cortes e borrões escondem coisas.
 - **Controle das armas.** O que cada mão segura depois de cada plano.
+- **Duas versões do prompt.** Uma base em inglês e uma mista, com regras em inglês e ações em chinês, mais uma leitura no seu idioma.
+- **Revisão de conteúdo.** Aponta o que o serviço de vídeo pode bloquear e deixa a cena mais leve, sem disfarçar nada. Não garante aprovação.
 - **Prompts prontos para colar.** Divididos conforme a duração máxima do modelo, com um bloco curto para testar primeiro.
 
 ## Grave a sua própria luta
@@ -68,6 +70,7 @@ Os scripts também funcionam sozinhos:
 python3 scripts/quadros.py luta.mp4 --start 0:14 --cuts
 python3 scripts/quadros.py luta.mp4 --start 0:18 --end 0:29 --fps 8 --out folhas
 python3 scripts/conferir.py prompt.txt --max 45
+python3 scripts/conferir.py misto.txt --base ingles.txt
 ```
 
 O `quadros.py` acha os cortes e monta folhas de quadros com o tempo marcado. O `conferir.py` verifica se os planos do prompt cobrem toda a duração, sem buracos.
@@ -85,6 +88,10 @@ Esta skill não depende de nenhuma outra skill. O yt-dlp, o ffmpeg e o Pillow s�
 Use vídeos seus ou que você tenha autorização para usar. Você é responsável por respeitar os direitos autorais e os termos da plataforma de origem.
 
 Estude e adapte coreografias. Traga seus próprios personagens, cenário e falas.
+
+## Créditos
+
+A ideia de uma revisão de conteúdo separada veio da [seedance-2.0](https://github.com/Emily2040/seedance-2.0), de Iamemily2050 (MIT). O texto daqui é original.
 
 ## Licença
 
