@@ -51,6 +51,12 @@ Os scripts rodam no seu computador. O seu agente de IA lê as folhas de quadros 
 
 ## Use bem
 
-Estude e adapte coreografias. Traga seus próprios personagens, cenário e falas, e confirme que você tem os direitos necessários para o que publicar.
+Use vídeos seus ou que você tenha autorização para usar. Você é responsável por respeitar os direitos autorais e os termos da plataforma de origem.
+
+Estude e adapte coreografias. Traga seus próprios personagens, cenário e falas.
+
+## Licença
+
+[MIT](LICENSE)
 
 Criado por Ricardo Barbosa, Fric.

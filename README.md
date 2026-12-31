@@ -51,6 +51,12 @@ The scripts run on your computer. Your AI agent reads the contact sheets they pr
 
 ## Use it well
 
-Study and adapt choreography. Bring your own characters, setting and dialogue, and make sure you have the rights you need for what you publish.
+Use videos you made or have permission to use. You are responsible for respecting copyright and the terms of the source platform.
+
+Study and adapt choreography. Bring your own characters, setting and dialogue.
+
+## License
+
+[MIT](LICENSE)
 
 Created by Ricardo Barbosa, Fric.
