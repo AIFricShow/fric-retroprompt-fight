@@ -10,6 +10,7 @@ Um prompt comum vai da ideia ao vídeo. O retroprompt faz o caminho contrário, 
 
 ## O que você recebe
 
+- **A cena inteira em camadas.** Luta, closes, pausas, câmera, sentido das falas, trilha, vozes e efeitos, para mudar uma delas ou combinar camadas de duas decupagens.
 - **Decupagem golpe a golpe.** Quem ataca, o caminho da arma, se errou, foi aparado ou agarrado, como o outro reage e quem ganha vantagem.
 - **Clareza sobre a certeza.** Cada linha indica se a ação foi vista, deduzida ou é incerta, porque cortes e borrões escondem coisas.
 - **Controle das armas.** O que cada mão segura depois de cada plano.
@@ -77,7 +78,7 @@ O `quadros.py` acha os cortes e monta folhas de quadros com o tempo marcado. O `
 
 ## Estado
 
-Protótipo inicial, usado em uma luta até agora. Os prompts ainda não foram comparados com um vídeo gerado. Trocas rápidas podem ser lidas errado, então confira a decupagem antes de gastar créditos.
+Protótipo inicial, usado em duas lutas até agora, uma em live action e uma em anime. Os prompts ainda não foram comparados com um vídeo gerado. Trocas rápidas podem ser lidas errado, então confira a decupagem antes de gastar créditos.
 
 Os scripts rodam no seu computador. O seu agente de IA lê as folhas de quadros que eles produzem, então esses quadros vão para o serviço de IA que você usa.
 

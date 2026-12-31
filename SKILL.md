@@ -15,7 +15,7 @@ Work with footage the user made or may use, including rehearsals filmed with act
 Take a link or file and a start time. No end time means the end of the fight. Download with a current `yt-dlp` into a temporary folder; if the site refuses, update yt-dlp before anything else. Do not use browser cookies unless the user offers them. Keep the source video and its frames out of any published repository.
 
 ## 2. Map before describing
-Run `scripts/quadros.py VIDEO --start S --cuts` and an overview at 2 fps. Read every sheet. The cut list is a set of candidates: whip pans and passing bodies create false cuts, and cuts between similar framings get missed. Confirm each one by eye. Separate fighting from held pauses, which carry the drama and need their own time.
+Run `scripts/quadros.py VIDEO --start S --cuts` and an overview at 2 fps. Read every sheet. The cut list is a set of candidates: whip pans and passing bodies create false cuts, and cuts between similar framings get missed. Fast animation creates many more false cuts: raise `--threshold` to about 0.25 and compare both lists. Confirm each one by eye. Separate fighting from held pauses, which carry the drama and need their own time.
 
 ## 3. Read the blows
 - Fighting passages: 8 fps, 3 to 12 seconds at a time.
@@ -24,7 +24,9 @@ Run `scripts/quadros.py VIDEO --start S --cuts` and an overview at 2 fps. Read e
 - Keep a weapon ledger: what each hand holds after every shot. If an object appears, vanishes or changes hand, go back and find the frame.
 - Track screen side and axis at each cut.
 
-Mark every row **seen**, **deduced** (hidden by a cut, body or blur) or **uncertain**. Never present a deduction as seen. Say when audio was not analysed.
+Break down the whole scene, not only the blows. Give every shot a type: fight, close-up, pause or environment. Then record its layers separately, following [layers.md](references/layers.md): camera, action, dialogue intent, music, voices and sound effects.
+
+Mark every row **seen**, **deduced** (hidden by a cut, body or blur) or **uncertain**. Never present a deduction as seen. Say how each sound was obtained: heard, measured, read from subtitles or deduced from the picture.
 
 ## 4. Split for the model
 Check the model's real limits in the available tool. Known in December 2026: Kling 4.5 Preview takes 3 to 45 seconds, Seedance 2.5 and 2.6 take 4 to 30. Break where both fighters are held still or locked, never mid-swing. Each block restates cast, place, rules and an opening state that matches the previous ending. Also write one 10 to 15 second test block from the densest passage, so accuracy is tested cheaply first.

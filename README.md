@@ -10,6 +10,7 @@ A regular prompt goes from idea to video. A retroprompt goes the other way, from
 
 ## What you get
 
+- **The whole scene in layers.** Fight, close-ups, pauses, camera, dialogue intent, music, voices and effects, so you can change one or combine layers from two breakdowns.
 - **A blow-by-blow breakdown.** Who attacks, the path of the weapon, miss, parry or grab, how the other fighter reacts and who gains the advantage.
 - **Honest labels.** Every row is marked as seen, deduced or uncertain, because cuts and motion blur hide things.
 - **A weapon ledger.** What each hand holds after every shot.
@@ -77,7 +78,7 @@ python3 scripts/conferir.py mixed.txt --base english.txt
 
 ## Status
 
-Early prototype, tried on one fight so far. The prompts have not yet been compared with a generated video. Fast exchanges can still be misread, so check the breakdown before you spend credits.
+Early prototype, tried on two fights so far, one live action and one anime. The prompts have not yet been compared with a generated video. Fast exchanges can still be misread, so check the breakdown before you spend credits.
 
 The scripts run on your computer. Your AI agent reads the contact sheets they produce, so those frames go to the AI service you use.
 
