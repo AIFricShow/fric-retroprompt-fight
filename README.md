@@ -4,13 +4,24 @@
 
 [Português](README.pt-BR.md)
 
-An agent skill for AI filmmakers. Give it a fight, as a file or a link, and a start time. It reads the choreography blow by blow and writes timed prompts for Kling 4.5, Seedance or another video model.
+An agent skill for AI filmmakers. Give it a fight, as a file or a link, and a start time. It reads the choreography blow by blow and writes timed prompts for Kling 4.5, Seedance or another video model, plus separate prompts for the acting, the sound, the effects, the music and the story around it.
 
 A regular prompt goes from idea to video. A retroprompt goes the other way, from finished scene to prompt.
 
 ## What you get
 
-- **The whole scene in layers.** Fight, close-ups, pauses, camera, dialogue intent, music, voices and effects, so you can change one or combine layers from two breakdowns.
+- **A prompt pack in ten layers.** The fight is the centre and works alone. Take only what you want:
+  1. **Motivation.** Revenge, escape, protection: why they fight, and how it shows in the way they move.
+  2. **Choreography and pace.** Every blow, every pause.
+  3. **Soundtrack.** It studies the music behind the fight, or another reference you choose, and writes a prompt for a new piece in Suno, ElevenLabs Music or another tool.
+  4. **Sound effects.** Blades, cloth, steps, impact and silence, with room left for the music.
+  5. **Visual effects.** Sparks, trails, dust, flashes and transitions, each tied to its cause.
+  6. **Acting.** One score per fighter, such as a young man fighting in fear against an older one who is sure he will win.
+  7. **The Chorus.** Whoever watches, and how their reaction tells us what to feel.
+  8. **Camera and cut.** What we see, and when it is taken away.
+  9. **Space.** The place as weapon, obstacle and danger.
+  10. **Turns and cost.** Who is winning, why it changes and what is lost.
+- **The signature moment.** The one second everybody will remember, and what the rest of the scene does to protect it.
 - **A blow-by-blow breakdown.** Who attacks, the path of the weapon, miss, parry or grab, how the other fighter reacts and who gains the advantage.
 - **Honest labels.** Every row is marked as seen, deduced or uncertain, because cuts and motion blur hide things.
 - **A weapon ledger.** What each hand holds after every shot.
@@ -18,11 +29,19 @@ A regular prompt goes from idea to video. A retroprompt goes the other way, from
 - **A content review.** Flags what may be blocked by the video service and lightens the scene without disguising it. It does not guarantee approval.
 - **Paste-ready prompts.** Split to fit the model's maximum length, plus a short test block to try first.
 
+**Team reading.** For the full pack, the skill can put one agent on each layer of the same fight. A coordinator checks the frames when two of them disagree. It uses several times more of your plan than a single reading.
+
 ## Film your own fight
 
 You do not need a finished scene. Rehearse the fight with actors or friends, film it on a phone, and let the skill turn it into a prompt. Then change the characters, the place and the style.
 
 For a clean reading, keep both bodies in frame from head to feet, dress the fighters in different colours, and use good light. Use safe props and rehearse slowly.
+
+## Links and vertical clips
+
+A link works when the video is public and opens without a login, including short vertical clips. The skill never uses your password or browser cookies. If a site refuses, save the video yourself, when you are allowed to, and give the file to the skill.
+
+Vertical clips keep their 9:16 shape in the breakdown and in the prompt, unless you ask for another ratio.
 
 ## Why a prompt instead of uploading the video
 
@@ -53,7 +72,7 @@ Limits checked in December 2026. They can change and can vary by app. In a studi
 npx skills add AIFricShow/fric-retroprompt-fight
 ```
 
-You also need a current [yt-dlp](https://github.com/yt-dlp/yt-dlp), ffmpeg with ffprobe, Python 3.9 or newer, and Pillow:
+You also need a current [yt-dlp](https://github.com/yt-dlp/yt-dlp), ffmpeg with ffprobe, Python 3.9 or newer, and Pillow. Install yt-dlp with Homebrew or its official download: with an old Python, pip installs an outdated version that some sites refuse. numpy is optional and makes the music measurements better.
 
 ```bash
 python3 -m pip install Pillow
@@ -68,17 +87,19 @@ Ask your agent:
 The bundled scripts also work on their own:
 
 ```bash
+python3 scripts/baixar.py LINK --out clip
 python3 scripts/quadros.py fight.mp4 --start 0:14 --cuts
 python3 scripts/quadros.py fight.mp4 --start 0:18 --end 0:29 --fps 8 --out sheets
+python3 scripts/musica.py fight.mp4 --start 0:14 --end 1:02
 python3 scripts/conferir.py prompt.txt --max 45
 python3 scripts/conferir.py mixed.txt --base english.txt
 ```
 
-`quadros.py` finds cuts and builds contact sheets with timestamps. `conferir.py` checks that the shots in a prompt cover the full duration without gaps.
+`baixar.py` saves a public video and reports its duration and shape. `quadros.py` finds cuts and builds contact sheets with timestamps. `musica.py` measures volume, sections and tempo. `conferir.py` checks the times in the prompts.
 
 ## Status
 
-Early prototype, tried on two fights so far, one live action and one anime. The prompts have not yet been compared with a generated video. Fast exchanges can still be misread, so check the breakdown before you spend credits.
+Early prototype, tried on two fights so far, one live action and one anime. The prompts have not yet been compared with a generated video. The layers around the fight are new and have been written for one fight only. The skill measures the music but cannot name instruments by ear, so listen once and correct it. Fast exchanges can still be misread, so check the breakdown before you spend credits.
 
 The scripts run on your computer. Your AI agent reads the contact sheets they produce, so those frames go to the AI service you use.
 
@@ -88,7 +109,7 @@ This skill does not depend on any other skill. yt-dlp, ffmpeg and Pillow are sep
 
 Use videos you made or have permission to use. You are responsible for respecting copyright and the terms of the source platform.
 
-Study and adapt choreography. Bring your own characters, setting and dialogue.
+Study and adapt choreography. Bring your own characters, setting, dialogue and music. The music prompt asks for a new piece, never a copy of the original track.
 
 ## Credits
 
