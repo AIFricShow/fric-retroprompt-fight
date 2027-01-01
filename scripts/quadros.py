@@ -18,12 +18,15 @@ def seconds(value):
 
 def probe(video):
     raw = subprocess.check_output(
-        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-         "stream=width,height,r_frame_rate:format=duration", "-of", "json", video])
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_streams", "-show_format", "-of", "json", video])
     data = json.loads(raw)
     s = data["streams"][0]
     a, b = s["r_frame_rate"].split("/")
-    return s["width"], s["height"], int(a) / int(b), float(data["format"]["duration"])
+    w, h = s["width"], s["height"]
+    turn = next((abs(int(d["rotation"])) for d in s.get("side_data_list", []) if "rotation" in d), 0)
+    if turn in (90, 270):  # celular grava deitado e marca a rotacao
+        w, h = h, w
+    return w, h, int(a) / int(b), float(data["format"]["duration"])
 
 
 def find_cuts(video, start, end, threshold):
@@ -41,13 +44,18 @@ def find_cuts(video, start, end, threshold):
     return cuts
 
 
-def sheets(video, start, end, fps, cols, rows, width, out):
+def sheets(video, start, end, fps, cols, rows, width, out, crop=None):
     from PIL import Image, ImageDraw, ImageFont
     w, h, _, _ = probe(video)
+    cut = ""
+    if crop:
+        x, y, cw, ch = crop
+        w, h = int(w * cw), int(h * ch)
+        cut = f"crop={w}:{h}:iw*{x}:ih*{y},"
     height = round(width * h / w / 2) * 2
     raw = subprocess.check_output(
         ["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(end - start), "-i", video,
-         "-vf", f"fps={fps}:round=near:start_time=0,scale={width}:{height}",
+         "-vf", f"fps={fps}:round=near:start_time=0,{cut}scale={width}:{height}",
          "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
     size = width * height * 3
     count = len(raw) // size
@@ -80,24 +88,38 @@ def main():
     p.add_argument("--start", default="0")
     p.add_argument("--end")
     p.add_argument("--fps", type=float, default=8)
-    p.add_argument("--cols", type=int, default=4)
-    p.add_argument("--rows", type=int, default=6)
-    p.add_argument("--width", type=int, default=480)
+    p.add_argument("--cols", type=int, help="padrao: 4, ou 7 se o video for vertical")
+    p.add_argument("--rows", type=int, help="padrao: 6, ou 3 se o video for vertical")
+    p.add_argument("--width", type=int, help="padrao: 480, ou 270 se o video for vertical")
     p.add_argument("--out", type=Path, default=Path("folhas"))
+    p.add_argument("--crop", help="so uma area, em fracoes do quadro: x,y,largura,altura (ex. rosto 0.5,0.1,0.3,0.4)")
     p.add_argument("--cuts", action="store_true", help="so lista os candidatos a corte")
     p.add_argument("--threshold", type=float, default=0.10)
     a = p.parse_args()
-    _, _, rate, duration = probe(a.video)
+    w, h, rate, duration = probe(a.video)
+    tall = h > w
+    a.cols = a.cols or (7 if tall else 4)
+    a.rows = a.rows or (3 if tall else 6)
+    a.width = a.width or (270 if tall else 480)
     start = seconds(a.start)
     end = min(seconds(a.end) if a.end else duration, duration)
     if not 0 <= start < end:
         p.error("trecho invalido")
     if not 0 < a.fps <= rate:
         p.error(f"--fps deve ficar entre 0 e {rate:g}")
+    crop = None
+    if a.crop:
+        try:
+            crop = [float(n) for n in a.crop.split(",")]
+            x, y, cw, ch = crop
+        except ValueError:
+            p.error("--crop precisa de quatro numeros: x,y,largura,altura")
+        if min(x, y) < 0 or min(cw, ch) <= 0 or x + cw > 1.001 or y + ch > 1.001:
+            p.error("--crop sai do quadro")
     if a.cuts:
         print(json.dumps({"fps": rate, "cuts": find_cuts(a.video, start, end, a.threshold)}))
     else:
-        print("\n".join(sheets(a.video, start, end, a.fps, a.cols, a.rows, a.width, a.out)))
+        print("\n".join(sheets(a.video, start, end, a.fps, a.cols, a.rows, a.width, a.out, crop)))
 
 
 if __name__ == "__main__":
