@@ -99,7 +99,7 @@ O `baixar.py` salva um vídeo público e informa a duração e o formato. O `qua
 
 ## Estado
 
-Protótipo inicial, usado em duas lutas até agora, uma em live action e uma em anime. Os prompts ainda não foram comparados com um vídeo gerado. As camadas em volta da luta são novas e foram escritas para uma luta só. A skill mede a música, mas não reconhece instrumentos de ouvido, então ouça uma vez e corrija. Trocas rápidas podem ser lidas errado, então confira a decupagem antes de gastar créditos.
+Protótipo inicial, usado em seis lutas até agora: uma em live action e cinco em animação, de anime a bonecos palito. Os prompts ainda não foram comparados com um vídeo gerado. As camadas em volta da luta são mais novas. Toda luta tem algumas, mas nem sempre todas, e um dos pacotes cobre só um teste de 12 segundos. A skill mede a música, mas não reconhece instrumentos de ouvido, então ouça uma vez e corrija. Trocas rápidas podem ser lidas errado, então confira a decupagem antes de gastar créditos.
 
 Os scripts rodam no seu computador. O seu agente de IA lê as folhas de quadros que eles produzem, então esses quadros vão para o serviço de IA que você usa.
 

@@ -99,7 +99,7 @@ python3 scripts/conferir.py mixed.txt --base english.txt
 
 ## Status
 
-Early prototype, tried on two fights so far, one live action and one anime. The prompts have not yet been compared with a generated video. The layers around the fight are new and have been written for one fight only. The skill measures the music but cannot name instruments by ear, so listen once and correct it. Fast exchanges can still be misread, so check the breakdown before you spend credits.
+Early prototype, tried on six fights so far: one live action and five animated, from anime to stick figures. The prompts have not yet been compared with a generated video. The layers around the fight are newer. Every fight has some of them, but not always all, and one pack covers only a 12-second test. The skill measures the music but cannot name instruments by ear, so listen once and correct it. Fast exchanges can still be misread, so check the breakdown before you spend credits.
 
 The scripts run on your computer. Your AI agent reads the contact sheets they produce, so those frames go to the AI service you use.
 
